@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tính lãi suất ngân hàng</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .box {
+            background-color: white;
+            padding: 25px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            width: 340px;
+        }
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            font-size: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 18px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #ket_qua {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #e9ecef;
+            text-align: center;
+            font-weight: bold;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>Tính lãi suất ngân hàng</h2>
+
+        <label for="so_tien">Số tiền vay/gửi (triệu đồng):</label>
+        <input type="number" id="so_tien" placeholder="Ví dụ: 50">
+
+        <label for="lai_suat">Lãi suất (%/năm):</label>
+        <input type="number" id="lai_suat" placeholder="Ví dụ: 8">
+
+        <label for="so_nam">Số năm (n):</label>
+        <input type="number" id="so_nam" placeholder="Ví dụ: 2">
+
+        <button onclick="tinhLaiSuat()">Tính tiền</button>
+
+        <div id="ket_qua"></div>
+    </div>
+
+    <script>
+        function tinhLaiSuat() {
+            let soTien = parseFloat(document.getElementById("so_tien").value);
+            let laiSuat = parseFloat(document.getElementById("lai_suat").value);
+            let n = parseInt(document.getElementById("so_nam").value);
+
+            if (isNaN(soTien) || isNaN(laiSuat) || isNaN(n)) {
+                document.getElementById("ket_qua").innerHTML = "Vui lòng nhập đầy đủ số!";
+                return;
+            }
+
+            let tienLaiMotNam = soTien * (laiSuat / 100);
+            let tongTien = soTien + n * tienLaiMotNam;
+
+            document.getElementById("ket_qua").innerHTML = "Số tiền phải trả sau " + n + " năm là: " + tongTien + " (triệu đồng)";
+        }
+    </script>
+
+</body>
+</html>
