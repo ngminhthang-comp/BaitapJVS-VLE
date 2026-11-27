@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Kiểm tra năm nhuận</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .box {
+            background-color: white;
+            padding: 25px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            width: 340px;
+        }
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            font-size: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 18px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #ket_qua {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #e9ecef;
+            text-align: center;
+            font-weight: bold;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>Kiểm tra năm nhuận</h2>
+
+        <label for="nam">Nhập năm cần kiểm tra:</label>
+        <input type="number" id="nam" placeholder="Ví dụ: 2000">
+
+        <label for="thang">Nhập tháng (1 - 12):</label>
+        <input type="number" id="thang" placeholder="Ví dụ: 2">
+
+        <button onclick="kiemTra()">Kiểm tra</button>
+
+        <div id="ket_qua"></div>
+    </div>
+
+    <script>
+        function kiemTra() {
+            let year = parseInt(document.getElementById("nam").value);
+            let month = parseInt(document.getElementById("thang").value);
+
+            if (isNaN(year)) {
+                document.getElementById("ket_qua").innerHTML = "Vui lòng nhập năm!";
+                return;
+            }
+
+            let isLeapYear = false;
+            if ((year % 400 == 0) || (year % 4 == 0 && year % 100 != 0)) {
+                isLeapYear = true;
+            }
+
+            let thongBao = isLeapYear ? (year + ": năm nhuận") : (year + ": năm không nhuận");
+
+            if (!isNaN(month)) {
+                let soNgay = "";
+                switch (month) {
+                    case 1: case 3: case 5: case 7: case 8: case 10: case 12:
+                        soNgay = "Tháng " + month + " có 31 ngày";
+                        break;
+                    case 4: case 6: case 9: case 11:
+                        soNgay = "Tháng " + month + " có 30 ngày";
+                        break;
+                    case 2:
+                        soNgay = isLeapYear ? "Tháng 2 có 29 ngày" : "Tháng 2 có 28 ngày";
+                        break;
+                    default:
+                        soNgay = "Tháng không hợp lệ";
+                }
+                thongBao += "<br>" + soNgay;
+            }
+
+            document.getElementById("ket_qua").innerHTML = thongBao;
+        }
+    </script>
+
+</body>
+</html>
