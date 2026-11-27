@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Hiệu chỉnh theo sự kiện chuột</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .box {
+            background-color: white;
+            padding: 25px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            width: 360px;
+            text-align: center;
+        }
+        h2 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+        .section {
+            margin-top: 18px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        #hover_div {
+            background-color: #e9ecef;
+            padding: 15px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        img {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #ngay_gio {
+            margin-top: 10px;
+            padding: 8px;
+            background-color: #e9ecef;
+            font-size: 14px;
+            min-height: 18px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>Hiệu chỉnh theo sự kiện chuột</h2>
+
+        <div class="section">
+            <div id="hover_div" onmouseover="doiNoiDung()" onmouseout="traNoiDung()">Hover Me</div>
+        </div>
+
+        <div class="section">
+            <img id="hinh_anh" src="https://via.placeholder.com/150" width="150" onmouseover="phongTo()" onmouseout="thuNho()" alt="Hình minh họa">
+        </div>
+
+        <div class="section">
+            <button onclick="hienThiNgayGio()">Hiển thị ngày giờ hiện tại</button>
+            <div id="ngay_gio"></div>
+        </div>
+
+        <div class="section">
+            <input type="text" id="text_box" onkeyup="chuyenInHoa()" placeholder="Nhập văn bản để chuyển IN HOA">
+        </div>
+    </div>
+
+    <script>
+        function doiNoiDung() {
+            document.getElementById("hover_div").innerHTML = "Mouse Event";
+        }
+
+        function traNoiDung() {
+            document.getElementById("hover_div").innerHTML = "Hover Me";
+        }
+
+        function phongTo() {
+            let img = document.getElementById("hinh_anh");
+            img.width = 150 * 1.1;
+        }
+
+        function thuNho() {
+            let img = document.getElementById("hinh_anh");
+            img.width = 150;
+        }
+
+        function hienThiNgayGio() {
+            document.getElementById("ngay_gio").innerHTML = Date();
+        }
+
+        function chuyenInHoa() {
+            let txt = document.getElementById("text_box");
+            txt.value = txt.value.toUpperCase();
+        }
+    </script>
+
+</body>
+</html>
